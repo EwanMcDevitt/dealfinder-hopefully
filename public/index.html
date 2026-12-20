@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealFinder</title>
+<meta name="claude:search" content="A product search engine for bargain hunters: type any product, brand or model and the most heavily discounted listing comes first. Results show the sale price, the struck-through regular price and the percent off, with filters that change to suit what you searched, like seating capacity and wood type for dining tables. Clean white layout with a yellow price-tag highlight on the top deal, similar to a shopping search engine or deal finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="home">
+<header id="top">
+  <a class="brand" id="home-link" href="./" aria-label="DealFinder home">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15.5V5.5A1.5 1.5 0 0 1 5.5 4h10l12 12-11.5 11.5z" fill="var(--yellow)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="10.5" cy="10.5" r="2.2" fill="currentColor"/><path d="M12.5 20.5l7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span>dealfinder</span>
+  </a>
+  <p class="tagline" id="tagline">Search any product. The deepest real discount comes first.</p>
+  <form id="search-form" role="search">
+    <input id="q" type="search" name="q" placeholder="Search any product, brand or model" autocomplete="off" aria-label="Search for a product" enterkeyhint="search">
+    <button id="go" type="submit" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+  <div class="examples" id="examples" aria-label="Example searches"></div>
+  <p class="sources-line" id="sources-line"></p>
+</header>
+
+<div id="results-view">
+  <aside id="filters" aria-label="Filters">
+    <div class="sheet-head">
+      <h2>Filters</h2>
+      <button type="button" class="link" id="clear-all">Clear all</button>
+      <button type="button" class="close" id="close-filters" aria-label="Close filters">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="filter-groups"></div>
+    <div class="sheet-foot"><button type="button" class="primary" id="show-results">Show results</button></div>
+  </aside>
+
+  <main id="main">
+    <div class="bar">
+      <p id="summary" aria-live="polite"></p>
+      <button type="button" class="pill" id="open-filters">Filters</button>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="discount">Biggest % off</option>
+          <option value="savings">Biggest $ off</option>
+          <option value="price">Lowest price</option>
+          <option value="relevance">Best match</option>
+        </select>
+      </label>
+    </div>
+    <div id="chips"></div>
+    <div id="notices"></div>
+    <div id="top-deal"></div>
+    <ol id="list"></ol>
+    <p id="sources" class="fine"></p>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
